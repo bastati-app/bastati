@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بسطتي — كتالوج واتساب في دقيقة</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+<button type="button" id="lang-toggle" class="lang-toggle" aria-label="Language / اللغة">English</button>
+<div id="app"></div>
+
+<div id="builder" class="builder" hidden>
+  <div class="brand-head">
+    <img class="logo" src="logo.svg" alt="بسطتي">
+    <h1 data-i18n="brand">بسطتي</h1>
+    <p class="tagline" data-i18n="tagline">اعمل كتالوج منتجاتك وخد رابط واحد تشاركه على واتساب — مجاناً، من غير تسجيل ولا موقع.</p>
+  </div>
+
+  <fieldset>
+    <legend data-i18n="shopInfo">بيانات المحل</legend>
+    <label for="shop-name" data-i18n="shopName">اسم المحل</label>
+    <input type="text" id="shop-name" maxlength="60" data-i18n-ph="shopNamePh" placeholder="مثال: حلويات أم كريم">
+    <label for="whatsapp" data-i18n="wa">رقم الواتساب اللي هيوصلك عليه الطلب (بالكود الدولي)</label>
+    <input type="text" id="whatsapp" inputmode="tel" placeholder="2010XXXXXXXX" dir="ltr">
+    <div class="row2">
+      <div>
+        <label for="currency" data-i18n="currency">العملة</label>
+        <select id="currency"></select>
+      </div>
+      <div>
+        <label for="theme" data-i18n="color">لون الكتالوج</label>
+        <input type="color" id="theme" value="#0e7a5f" style="width:100%;height:42px;border:1px solid #cfcabd;border-radius:8px;background:#fff;">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span data-i18n="products">المنتجات</span> (<span id="prod-count">0 / 30</span>)</legend>
+    <div id="products"></div>
+    <div class="row2">
+      <div>
+        <label for="p-name" data-i18n="pName">اسم المنتج</label>
+        <input type="text" id="p-name" maxlength="80" data-i18n-ph="pNamePh" placeholder="مثال: كنافة بالمانجو">
+      </div>
+      <div>
+        <label for="p-price" data-i18n="pPrice">السعر</label>
+        <input type="number" id="p-price" min="0" step="0.5" placeholder="120">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="p-desc" data-i18n="pDesc">وصف (اختياري)</label>
+        <input type="text" id="p-desc" maxlength="200" data-i18n-ph="pDescPh" placeholder="كيلو، طازة يومياً">
+      </div>
+      <div>
+        <label for="p-emoji" data-i18n="pEmoji">إيموجي (اختياري)</label>
+        <input type="text" id="p-emoji" maxlength="8" placeholder="🍰">
+      </div>
+    </div>
+    <button type="button" class="secondary" id="add-product" data-i18n="addProduct" style="width:100%;margin-top:10px;">+ ضيف المنتج</button>
+  </fieldset>
+
+  <div id="errors" hidden></div>
+
+  <button type="button" class="primary" id="generate" data-i18n="generate">اطلع رابط الكتالوج</button>
+
+  <div id="result" hidden style="margin-top:16px;">
+    <label for="link" data-i18n="linkLabel">الرابط بتاعك — ابعته لأي حد على واتساب أو حطه في البايو</label>
+    <input type="text" id="link" readonly onclick="this.select()">
+    <div class="hint" id="link-len"></div>
+    <div class="result-actions">
+      <button type="button" class="secondary" id="copy" data-i18n="copy">انسخ الرابط</button>
+      <button type="button" class="secondary" id="preview" data-i18n="preview">معاينة</button>
+    </div>
+    <p class="hint" data-i18n="linkHint">الرابط فيه كل بيانات الكتالوج — مش محتاج سيرفر ولا حساب. لو ضفت منتج جديد، اعمل رابط جديد وشاركه تاني.</p>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
